@@ -9,10 +9,10 @@ Ironically, I've been using Oracle EBS on Windows platform since 11i (around 202
 
 Oracle EBS 12.2.0 released on 2013, and now 2025 upgraded to 12.2.15. It's almost time to come to the end since Oracle is pushing hard to everyone migrating to Fusion/cloud. I can expect that my memory of installing Oracle EBS will fade out very soon. So before losing any importance pieces, I make up my mine to put down a **complete & working** walkthrough of installing EBS 12.2.15 in Windows.
 
-> [!NOTE]
+> [!note]
 - The procedure shown in this document is probably not the best, but at least I can confirm that it works. I go through these steps multiple times and make sure all details are listed.
 - The whole installation takes time; it could take a couple days to reach the final destination. So, be patient and resilent. 
 - Read the [FAQ](FAQ.md) for more about this installation.
 
-> [!TIP]
+> [!tip]
 - As multiple versions of Windows Server and Visual Studio are needed, you're better get those ISO files and know how to **do** the registration.
