@@ -1,5 +1,3 @@
-# FAQ
-
 *Why it is broken down into multiple phases ? Can I install the base and then upgrade it to the latest version ?*
 -  With the timespan of 12 years to move from release 12.2.0 to 12.2.15, each release was tested thoroughly at that release time. So the best, error-free, exhausted-tested configuration is the one that is matched **at that time of software environment**. So the whole process is broken down into 4 phases -- from the time it just released in 2013, and progressively to R12.2.15 in 2025, sailing from Windows Server 2008 to Windows Server 2019.
 
