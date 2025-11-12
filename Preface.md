@@ -1,6 +1,3 @@
-# Oracle EBS 12.2.15 Installation on Windows (2025 Edition)
-
-## Preface
 Having an **exclusive** EBS instance environment for development and testing is definitely the most important assets for all Oracle EBS consultants.  Without worrying of messing up the settings or making conflicting codes, or accidentally bringing down the entire instance by a silly mouse click, we just have the worst case of complete restoring the whole instance from backup and trying everything again. But you can do it in anytime, not bothering anyone except yourself.
 
 The majority of Oracle EBS installation is on Linux, and I believe you can find a walkthrough of such installation from Google pretty easily. However, EBS *does* support Windows installation since 11i, but only a few company really uses it on Windows for production use. As a result, you really can't find a good, up-to-date document about setting up the EBS in Windows from scratch.
