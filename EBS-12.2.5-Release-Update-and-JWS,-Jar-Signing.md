@@ -97,7 +97,7 @@ You must upgrade the Weblogic server and IAS stack to work with the latest JWS a
 
 - Shutdown all services. Enable all clock sync features to make new Profile Options to become effective.
 
-- `PHASE A` is completed. 
+- **PHASE A** is completed. 
 
 - Now you have a EBS 12.2.5 instance and you can use current browser to launch the Form. It's actually a very solid release and most of the bugs in previous releases are fixed.  However we need to catch up the OS version in order to fit the current standard.  We'll do this update in the next part. 
 
