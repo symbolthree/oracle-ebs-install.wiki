@@ -1,30 +1,30 @@
-# Part 5 - Upgrade to Windows Server 2012 Standard
-- Install Windows Server 2012 Standard
+# Part 5 - Upgrade to Windows Server 2012
+- Windows server upgrade is a pretty straight forward and error-free process. Mount the `Windows Server 2012 Standard` ISO image and run the setup in Windows 2008 GUI. During installation, make sure:
   - Select `Windows Server 2012 R2 Standard (Serve with a GUI)`
   - Select `Upgrade: Install Windows and keep files...`
+- After the upgrade is done, restart all Oracle processes to ensure the EBS instance is working as before.
 
 ## Visual Studio 2017
-- Windows Update
-- C:\oracle\TST\fs1\EBSapps\comn\util\jdk64\bin
-- Run `%ADMIN_SCRIPTS_HOME%\adadminsrvctl.cmd start`
 - Uninstall Visual Studio 2008 Express Edition
 - Download Visual Studio Coummunity Edition Installer from 
-`https://aka.ms/vs/15/release/vs_community.exe`
-- Select `Desktop development with C++`, and select optional features. Change install location to `C:\VS2017`
-- Use OAM or edit the context file (`%CONTEXT_FILE%` system variable)
-  to change `s_MSDEVdir` variable value: 
+  > `https://aka.ms/vs/15/release/vs_community.exe`
+- Select `Desktop development with C++`, and select all optional features. Change install location to `C:\VS2017`.
+- Components will be downloaded from Internet and then installation will kick off.
+- When the installation is done, edit the context file (`%CONTEXT_FILE%` system variable) to change `s_MSDEVdir` variable value: 
   ```
   from
 	<msdevdir oa_var="s_MSDEVdir" osd="NT">C:\VS2008\VC</msdevdir>  
   to
 	<msdevdir oa_var="s_MSDEVdir" osd="NT">C:\VS2017\VC</msdevdir>
   ```
-- Run autoconfig with the updated context file
+- Run `%ADMIN_SCRIPTS_HOME%\adautocfg.cmd` to update context variables.
 
-- open a new prompt and set the variable
+- Now the profile is updated.  Open a new prompt and set the variable
   > SET MSVCPP=C:/VS2017/VC/Tools/MSVC/14.16.27023
 
-- Apply these patches (one by one)
+- Run `%ADMIN_SCRIPTS_HOME%\adadminsrvctl.cmd start` 
+
+- Apply these patches one by one for VS 2017 and VS2019 compitability: 
   - **32061884: CHANGES IN TEMPLATES TO SUPPORT VS2019 ON WIN 2012 R2*
   - ***32061960: CHANGES TO SUPPORT VS2019 FOR AD ON WINDOWS*
   - 27881214: CHANGES REQUIRED IN CZNUM.LC TO SUPPORT VS2017 ON WIN 2012 R2 
@@ -37,7 +37,7 @@
   - adop phase=apply patches=29441529 hotpatch=yes
   - adop phase=apply patches=27881214 hotpatch=yes 
 
-- Unzip patch `p32991045_R12_GENERIC.zip` and run the `cleanup122.cmd` 
+- Unzip patch `32991045` and run the `cleanup122.cmd` 
   ```
   D:\patch\32991045>cleanup122.cmd
   Enter the APPS Username: apps
@@ -56,10 +56,11 @@
   No ILog 6.9 Library files present.
   ...
   ```
+- Run `%ADMIN_SCRIPTS_HOME%\adadminsrvctl.cmd stop` 
+
+- Copy file `msvcr71.dll` to `%ORACLE_HOME%\BIN`
 
 - Run `adadamin` -> `Maintain Applications Files and Registry menu` -> `Relink Applications programs`
-
-- Run `cp msvcr71.dll C:\oracle\PRD\fs1\EBSapps\10.1.2\BIN`
 
 - Apply Oracle E-Business Suite Release 12.2.10 
   > `adop phase=apply apply_mode=downtime patches=30399999,33678475 merge=yes`
