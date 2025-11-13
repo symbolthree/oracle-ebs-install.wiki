@@ -32,15 +32,15 @@ So here we have defined 4 phases. Each phase is aligned with the time that match
 > [!NOTE] 
 Run all actions as `administrator`.
 
-- Install `Windows Server 2008 R2 Enterprise (Full Installation)`
-- Install Features
+- Install `Windows Server 2008 R2 Enterprise (Full Installation)` to the virtual machine.
+- After the OS is installed, add these Features:
   - .NET Framework 3.5.1 Feature
   - Desktop Experience
   - Windows Powershell Integrated Scripting Environment
 - Install Visual Studio 2008 Express Edition
     - Install the Visual C++ 2008 Express Only
-    - No space in the installed location, e.g.  `C:\VS2008`
-    ![vs2008 01](pic/vs2008-01.png) 
+    - No space in the installed location, e.g. `C:\VS2008`
+    ![vs2008 01](pic/vs2008-01.png)
 - Install Microsoft Visual C++ **2005** SP1 Redistributable Package MFC Security Update
 https://www.microsoft.com/en-us/download/details.aspx?id=26347
 - Install Microsoft Visual C++ **2008** Service Pack 1 Redistributable Package MFC Security Update
