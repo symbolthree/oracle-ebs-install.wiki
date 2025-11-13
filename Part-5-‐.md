@@ -1,0 +1,79 @@
+# Part 5 - Upgrade to Windows Server 2012 Standard
+- Install Windows Server 2012 Standard
+  - Select `Windows Server 2012 R2 Standard (Serve with a GUI)`
+  - Select `Upgrade: Install Windows and keep files...`
+
+## Visual Studio 2017
+- Windows Update
+- C:\oracle\TST\fs1\EBSapps\comn\util\jdk64\bin
+- Run `%ADMIN_SCRIPTS_HOME%\adadminsrvctl.cmd start`
+- Uninstall Visual Studio 2008 Express Edition
+- Download Visual Studio Coummunity Edition Installer from 
+`https://aka.ms/vs/15/release/vs_community.exe`
+- Select `Desktop development with C++`, and select optional features. Change install location to `C:\VS2017`
+- Use OAM or edit the context file (`%CONTEXT_FILE%` system variable)
+  to change `s_MSDEVdir` variable value: 
+  ```
+  from
+	<msdevdir oa_var="s_MSDEVdir" osd="NT">C:\VS2008\VC</msdevdir>  
+  to
+	<msdevdir oa_var="s_MSDEVdir" osd="NT">C:\VS2017\VC</msdevdir>
+  ```
+- Run autoconfig with the updated context file
+
+- open a new prompt and set the variable
+  > SET MSVCPP=C:/VS2017/VC/Tools/MSVC/14.16.27023
+
+- Apply these patches (one by one)
+  - **32061884: CHANGES IN TEMPLATES TO SUPPORT VS2019 ON WIN 2012 R2*
+  - ***32061960: CHANGES TO SUPPORT VS2019 FOR AD ON WINDOWS*
+  - 27881214: CHANGES REQUIRED IN CZNUM.LC TO SUPPORT VS2017 ON WIN 2012 R2 
+  - 29441529: CHANGES REQUIRED TO SUPPORT VS2017 ON WIN 2012 R2
+  - **31122439: TEMPLATES TO SUPPORT VS2017 ON WIN 2012 R2*
+  - 32062000: CHANGES REQUIRED TO SUPPORT VS2019 ON WIN 2012 R2
+  > *included in R12.TXK.C.DELTA.17, **included in R12.AD.C.DELTA.17
+
+  - adop phase=apply patches=32062000 hotpatch=yes
+  - adop phase=apply patches=29441529 hotpatch=yes
+  - adop phase=apply patches=27881214 hotpatch=yes 
+
+- Unzip patch `p32991045_R12_GENERIC.zip` and run the `cleanup122.cmd` 
+  ```
+  D:\patch\32991045>cleanup122.cmd
+  Enter the APPS Username: apps
+  Enter the APPS Password: ****
+  Enter database SID: TST
+  Enter RUN APPL_TOP: C:\oracle\TST\fs1\EBSapps\appl
+  ECHO is off.
+  ECHO is off.
+  Tue 10/28/2025 11:26 AM
+  ECHO is off.
+  ECHO is off.
+  APPSORA.cmd exiting with status 0
+  De-licensing products MSC MSO MSR WPS FLM
+  Executing cleanup on RUN FS....
+  Removing ilog libraries.
+  No ILog 6.9 Library files present.
+  ...
+  ```
+
+- Run `adadamin` -> `Maintain Applications Files and Registry menu` -> `Relink Applications programs`
+
+- Run `cp msvcr71.dll C:\oracle\PRD\fs1\EBSapps\10.1.2\BIN`
+
+- Apply Oracle E-Business Suite Release 12.2.10 
+  > `adop phase=apply apply_mode=downtime patches=30399999,33678475 merge=yes`
+
+  ```
+  The following Oracle Forms objects did not generate successfully:
+  csi	forms/US	CSISYDCS.fmx
+  ```
+
+  ```
+  mv %AU_TOP%/forms/US/CSISYDCS.fmb %AU_TOP%/forms/US/CSISYDCS.fmb~ 
+  copy %AU_TOP%/forms/US/CSIIRTYP.fmb %AU_TOP%/forms/US/CSISYDCS.fmb 
+  ```
+
+  - Run `adop phase=apply apply_mode=downtime patches=30399999,33678475 merge=yes restart=yes`
+
+  - When it's done, run `adop phase=cleanup`
