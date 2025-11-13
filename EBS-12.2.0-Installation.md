@@ -209,5 +209,5 @@
   ```  
 - Shutdown database and restart Windows. Start up the EBS again and check.
 
-- Now you have a working EBS 12.2.0 system and latest AD and TXK patch. However at this moment you only usee Internet Explorer in Windows 2008 server to open any Form. 
+- Now you have a working EBS 12.2.0 system and latest AD and TXK patch. However at this moment you can only Internet Explorer in Windows 2008 server to open any Form. We'll continue the upgrade in the next part.
 
