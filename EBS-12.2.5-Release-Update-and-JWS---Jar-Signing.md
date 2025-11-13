@@ -1,6 +1,7 @@
 # Part 4 - EBS 12.2.5 Release Update, JWS and Jar Signing
+
 ## EBS 12.2.5 Release Update
-- A couple of release update will be applied, and they will create thousand of entres in the `ad` tables. Add data files to prepare for the data growth:
+- We wil apply serveral major release updates, and they will create thousand of entres in the `ad` tables. So we need to add data files to prepare for the massive data growth:
   ```
   ALTER TABLESPACE APPS_TS_TX_DATA ADD DATAFILE 'C:\ORACLE\TST\DATA\A_TXN_DATA05.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
   ALTER TABLESPACE APPS_TS_TX_DATA ADD DATAFILE 'C:\ORACLE\TST\DATA\A_TXN_DATA06.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
@@ -11,7 +12,7 @@
   - `adop phase=cleanup`
  
 ## JWS and JRE Patch
-- Right now only the Internet Explorer in Windows 2008 Server is able to open the Form. For current browsers, Form can only be launched by recent JRE with Java WebStart (JWS). So in order to really make the EBS instance functional, we must patch it to use JWS.
+- Right now only the Internet Explorer in Windows 2008 Server is able to open the Form. For current version of browsers, Form can only be launched by using recent JRE with Java WebStart (JWS). So in order to really make the EBS instance functional, we must patch it to use JWS.
 
 - Apply Patch `21900895` (R12.ATG_PF.C.delta.6: R12.ATG_PF.C.DELTA.6). It is the prereq for the JRE and JWS patches: 
   - `adop phase=apply patches=21900895 hotpatch=yes`
@@ -24,19 +25,19 @@
     - adop phase=apply patches=25380324 hotpatch=yes
     - adop phase=apply patches=32902510 hotpatch=yes
 
-- One must get the valid `adkeystore.dat` and `adsign.txt` from   
-  - replace `adkeystore.dat` and `adsign.txt` in `C:\oracle\TST\fs_ne\EBSapps\appl\ad\admin`
-  - Run 
+- You must get the valid `adkeystore.dat` and `adsign.txt` file pair from some other systems, or you can prepare your own certificate. You also need to know the passphase of the keystore and the certificate.
+  - replace `adkeystore.dat` and `adsign.txt` in `%APPL_TOP_NE%\ad\admin`
+  - Run `adjss` to setup the keystore: 
     ```
     adjss -mode KEYSTORE ^
     -keystore %APPL_TOP_NE%\ad\admin\adkeystore.dat ^
-    -alias symbolthree ^
+    -alias symbolthree ^  <-- the alias of the certificate
     -sigfile CUST
     ```
-    > cert password = myxuan
+  - Run `adjss -verify` to check whether the data is valid.
 
-  - Download the latest JRE 8 for Windows
-    - https://www.oracle.com/ca-en/java/technologies/javase/javase8u211-later-archive-downloads.html
+  - Download the latest JRE 8 for Windows (8u451)
+    > https://www.oracle.com/ca-en/java/technologies/javase/javase8u211-later-archive-downloads.html
     - Rename  `jre-8u451-windows-x64` to `j2se18451.exe` and copy it to `%COMMON_TOP%\webapps\oacore\util\javaplugin`
   
   - Run `%FND_TOP%\bin\txkSetPlugin.cmd %APPL_TOP%\APPSTST_demo.cmd 18451`
