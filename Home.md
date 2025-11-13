@@ -10,4 +10,4 @@
 ## [Part 4. EBS-12.2.5-Release-Update, JWS and Jar Signing](https://github.com/symbolthree/oracle-ebs-install/wiki/EBS-12.2.5-Release-Update-and-JWS,-Jar-Signing)
 ## Appendix
   ### [Files and Patches](https://github.com/symbolthree/oracle-ebs-install/wiki/Files-and-Patches)
-  ### How to do the Jar Signing
+  ### How to Sign Jar Files
