@@ -40,13 +40,15 @@ Run all actions as `administrator`.
 - Install Visual Studio 2008 Express Edition
     - Install the Visual C++ 2008 Express Only
     - No space in the installed location, e.g. `C:\VS2008`
-    ![vs2008 01](pic/vs2008-01.png)
+
+![vs2008](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/vs2008-01.png)
+
 - Install Microsoft Visual C++ **2005** SP1 Redistributable Package MFC Security Update
-https://www.microsoft.com/en-us/download/details.aspx?id=26347
+  > https://www.microsoft.com/en-us/download/details.aspx?id=26347
 - Install Microsoft Visual C++ **2008** Service Pack 1 Redistributable Package MFC Security Update
-https://www.microsoft.com/en-us/download/details.aspx?id=26368
+  > https://www.microsoft.com/en-us/download/details.aspx?id=26368
 - Install Microsoft Visual C++ **2010** Service Pack 1 Redistributable Package MFC Security Update
-https://www.microsoft.com/en-ca/download/details.aspx?id=26999
+  >https://www.microsoft.com/en-ca/download/details.aspx?id=26999
 - Install cygwin. Use 3.3.6 64-bit version instead of the latest one.  
   - Download `setup-x86_64.exe` (https://www.cygwin.com/setup-x86_64.exe) to a folder 
   - Run this command to start the download and installation:
@@ -55,17 +57,17 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
     setup-x86_64.exe --allow-unsupported-windows --no-verify --site %CIRCA_URL%
     ```
    - Search for `zip`, and select the latest version of `zip` and `unzip`
-        ![Cygwin 01](pic/cygwin-01.png) 
+        ![Cygwin 01](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/cygwin-01.png) 
    - Search for `binutil`, and select the latest version of `binutil`
-        ![Cygwin 01](pic/cygwin-02.png)
+        ![Cygwin 02](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/cygwin-02.png)
   - Copy `gnmumake.exe` to `c:\cygwin64\bin`
-  - Rename these files in `c:\cygwin64\bin`.  The Windows program should be used instead of the GNU one.
+  - Rename these files in `c:\cygwin64\bin`. The original Windows commands should be used instead of the GNU one.
      - `dir.exe`, `link.exe`, `rmdir.exe`
   - Add `C:\cygwin64\bin` to the end of system path
 
 - Copy `MSVCR71.dll` to `C:\Windows\SysWOW64`
 
-## Stage Area
+### Stage Area
 - Download files from `edelivery.oracle.com`
     - Select `Download Package`,  and `Oracle E-Business Suite 12.2.15` in search box
     - Download the zip files ([see details](files.md)) and put them in a folder (e.g. `D:\ARCHIVE`) under the Stage drive.  
@@ -78,7 +80,7 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
   unzip -o -q %SOURCE%\V100052-01_3of3.zip -d %TARGET%
   ```
 
-- Unzip patch `p36541996_R12_GENERIC.zip` to patch folder.  Run `patchRIStage.cmd`
+- Unzip patch `36541996` to patch folder.  Run `patchRIStage.cmd`
     ```
     unzip -o -q p36541996_R12_GENERIC.zip -d D:\PATCH
     cd D:\PATCH\36541996
@@ -96,7 +98,7 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
     The logfile is patchRIStage.log
     ```
 
-- Then run `buildStage.cmd` under startCD RapidWiz to create new stage area:
+- Then run `buildStage.cmd` under startCD RapidWiz to create new stage area (response is enclosed by **):
   ```
   cd D:\STAGE\startCD\Disk1\rapidwiz\bin\buildStage.cmd
 
@@ -106,10 +108,10 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
   2. Copy new patches to current stage area.
   3. Display existing files in stage TechPatches.
   4. Exit menu
-  Enter your choice [4]:1
+  Enter your choice [4]: **1**
   CMDOPTS is D:\STAGE\startCD\Disk1\rapidwiz\bin
   Specify the directory containing the zipped installation media:
-  D:\ARCHIVE
+  **D:\ARCHIVE**
   File list:
   D:\STAGE\startCD\Disk1\rapidwiz\bin\stageData\zipFiles.dat
   The set of zip files is complete.
@@ -135,11 +137,11 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
   Press any key to continue . . .
   ```
 
-- Unzip patch `36332179` (RAPID INSTALL CONSOLIDATED BUNDLE PATCH 2 FOR STARTCD 51 (SEPTEMBER 2024)) `p36332179_R12_GENERIC.zip` to patch folder. Run `patchRIStage.cmd`:
+- Unzip patch `36332179` (RAPID INSTALL CONSOLIDATED BUNDLE PATCH 2 FOR STARTCD 51 (SEPTEMBER 2024)) to patch folder. Run `patchRIStage.cmd`:
   ```
   D:\PATCH\36332179>patchRIStage.cmd
   Patch directory is D:\PATCH\36332179
-  Enter the location of the Rapid Install Stage area:D:\STAGE
+  Enter the location of the Rapid Install Stage area:**D:\STAGE**
   Stage directory is D:\STAGE
   Executing the command:"D:\STAGE\startCD\Disk1\rapidwiz\jre\NT\1.6.0\bin\java.exe -classpath D:\PATCH\36332179;D:\STAGE\startCD\Disk1\rapidwiz\jlib\java;D:\STAGE\startCD\Disk1\rapidwiz\TechInstallers\DBInstallHome\fnd\java\3rdparty\stdalone\xmlparserv2.zip oracle.apps.ad.rapidwiz.util.PatchRIStage -
   stagedir D:\STAGE -patchdir D:\PATCH\36332179"
@@ -153,7 +155,7 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
   The logfile is patchRIStage.log
   ```
 
-- Do the same for Patch 32947483 [RAPID INSTALL CONSOLIDATED BUNDLE PATCH ON TOP OF STARTCD 51 (OCTOBER 2021)] `p36332179_R12_GENERIC.zip`.
+- Do the same for Patch 32947483 [RAPID INSTALL CONSOLIDATED BUNDLE PATCH ON TOP OF STARTCD 51 (OCTOBER 2021)].
 
 - Run RapidWiz `buildStage.cmd` again but this time do the "Copy new patches" option:
   ```
@@ -165,7 +167,7 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
   2. Copy new patches to current stage area.
   3. Display existing files in stage TechPatches.
   4. Exit menu
-  Enter your choice [4]:2
+  Enter your choice [4]:**2**
   StageBuilder will now stage the tech patches for NT
   Copying one-off patches to shiphome
   D:\STAGE\startCD\Disk1\rapidwiz\bin\..\unzip\NT\unzip -o D:\STAGE\startCD\Disk1\rapidwiz\bin\..\Xpatches\NT.zip -d D:\STAGE\startCD\Disk1\rapidwiz\bin\..\..\..\..\TechPatches
@@ -179,4 +181,4 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=26999
   Stage area verified
   Press any key to continue . . .
   ```
-
+- Now the stage folder is completed. You can start the installation.
