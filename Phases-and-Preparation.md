@@ -1,9 +1,9 @@
 # Part 1 - Phases and Preparation
 ## Phases
 
-You cannot create a R12.2.15 instance just by one installation. Oracle only provides the installation package for the initial R12.2 release. Then, it is progressively updated from the initial version to the most update-to-date version.  In each major release upgrade, the operation system is also updated to align with the Microsoft server release that time. The C++ compiler is also changed according to the OS requirement. 
+You cannot create a R12.2.15 instance just by one installation. Oracle only provides the installation package for the initial R12.2.0 release. Then, it is progressively updated from the initial version to the most update-to-date version.  In each major release upgrade, the operation system is also updated to align with the Microsoft server release that time. The C++ compiler is also changed according to the OS requirement. 
 
-So here we have defined  4 phases.  Each phase is aligned with the time that the EBS release, Windows Server version, and Visual Studio version are matched.
+So here we have defined 4 phases. Each phase is aligned with the time that match the EBS release, Windows Server version, and Visual Studio version.
 
 | Phase | OS | EBS Release | Visual Studio | DB Version | EBS Release Year|
 |--|--|--|--|--|--|
@@ -15,21 +15,20 @@ So here we have defined  4 phases.  Each phase is aligned with the time that the
 > [!NOTE]
 > Windows Server must be upgraded to the immediate next release in order to keep the program and settings.
 
-## Virtual Machine
-
-- Create one virtual machine with this specification (Use VMware Workstation, Microsoft Hyper-V, Oracle Virtual Box):
+## Prepration
+### Virtual Machine
+- Create one virtual machine with this specification (Use VMware Workstation, Microsoft Hyper-V, or Oracle Virtual Box):
 
     | Device |  Spec | About |
     | -- | -- | -- |
     | Hard Drive 1 | 300 GB | C Drive. It holds the OS and all Oracle EBS files |
     | Hard Drive 2 | 200 GB | D Drive. It holds the staging files and other patches |
-    | Memory | 10 GB  |
+    | Memory | 10 GB |
 
-- For the VM, set the system clock back to 10 years ago. It can be done from the virtual machine Bios, and make sure to **uncheck** the Internet Time Synchronize setting in Windows. 
-    - It's because the SSL certificates in different components provided in the initial version of the installation package are way expired. To avoid any unexpected errors due to expired SSL, just simple change the system clock matched to the time this version should exist.
-    - You can synchronize the time again in Phase B. 
+    - For the VM, set the system clock back to 10 years ago. It can be done from the virtual machine bios, and make sure to **uncheck** the Internet Time Synchronize setting in Windows. It's because the SSL certificates in different components provided in the initial version of the installation package are way expired in current time. To avoid any unexpected errors due to expired SSL, just simple change the system clock matched to the time this version should exist.
+    - You can synchronize the time again in Phase B, when all major components are upgraded. 
     
-## Prepare the OS
+### Prepare the OS
 > [!NOTE] 
 Run all actions as `administrator`.
 
