@@ -12,7 +12,7 @@
   - `adop phase=cleanup`
  
 ## JWS and JRE Patch
-- Right now only the Internet Explorer in Windows 2008 Server is able to open the Form. For current version of browsers, Form can only be launched by using recent JRE with Java WebStart (JWS). So in order to really make the EBS instance functional, we must patch it to use JWS.
+- Right now only the Internet Explorer in Windows 2008 Server is able to open the Form. For current browsers, Form can only be launched by using recent JRE with Java WebStart (JWS). So in order to really make the EBS instance functional, we must patch it to use JWS.
 
 - Apply Patch `21900895` (R12.ATG_PF.C.delta.6: R12.ATG_PF.C.DELTA.6). It is the prereq for the JRE and JWS patches: 
   - `adop phase=apply patches=21900895 hotpatch=yes`
