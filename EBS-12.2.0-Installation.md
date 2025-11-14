@@ -13,30 +13,35 @@
   cd D:\STAGE\startCD\Disk1\rapidwiz
   rapidwiz.cmd
   ```  
-  ![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/tree/main/pic/rapidwiz-01.png)
+![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/rapidwiz-01.png?raw=true)
 
 - Database Node Configuration
   - Database Type = Fresh Database
-  ![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/tree/main/pic/rapidwiz-02.png)
+
+![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/rapidwiz-02.png?raw=true)
 
 - Internationalization setting
   - Database character set = AL32UTF8
-  ![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/tree/main/pic/rapidwiz-03.png)
+
+![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/rapidwiz-03.png?raw=true)
 
 - Primary Application Nodes Configuration
   - UNIX Toolkit directory = `C:\cygwin64\bin`
   - Visual Studio directory = `C:\VS2008\VC`
-  ![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/tree/main/pic/rapidwiz-04.png)
+
+![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/rapidwiz-04.png?raw=true)
 
 - Application User Information
   - WLS Admin Password = `Welcome1`
   - Apps OS User Password = password of Administrator
-  ![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/tree/main/pic/rapidwiz-05.png) 
+
+![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/rapidwiz-05.png?raw=true) 
 
 - Validation System Configuration
   - Manually restart Windows Service `Server`
   - Ignore the error `Database Pre-install Checks` (or you can retry the validation)
-  ![rapidwiz](ttps://github.com/symbolthree/oracle-ebs-install/tree/main/pic/rapidwiz-06.png)   
+
+![rapidwiz](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/rapidwiz-06.png?raw=true)   
 
 - Continuie the installation process, and it runs ~2hr to finish.
 
