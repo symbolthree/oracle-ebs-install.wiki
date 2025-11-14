@@ -21,10 +21,10 @@ So here we have defined 4 phases. Each phase is aligned with the time that match
 
     | Device |  Spec | About |
     | -- | -- | -- |
-    | Hard Drive 1 | 300 GB | C Drive. It holds the OS and all Oracle EBS files |
+    | Hard Drive 1 | 300-400 GB | C Drive. It holds the OS and all Oracle EBS files |
     | Hard Drive 2 | 200 GB | D Drive. It holds the staging files and other patches |
     | Memory | 10 GB |
-
+    - The fresh empty instance needs 300GB. The Vision demo instance needs extra 100GB.
     - For the VM, set the system clock back to 10 years ago. It can be done from the virtual machine bios, and make sure to **uncheck** the Internet Time Synchronize setting in Windows. It's because the SSL certificates in different components provided in the initial version of the installation package are way expired in current time. To avoid any unexpected errors due to expired SSL, just simple change the system clock matched to the time this version should exist.
     - You can synchronize the time again in Phase B, when all major components are upgraded. 
     
