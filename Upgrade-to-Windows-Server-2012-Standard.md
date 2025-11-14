@@ -7,9 +7,11 @@
 
 ## Visual Studio 2017
 - Uninstall Visual Studio 2008 Express Edition
+- Run Windows Update to get the latest dotNet runtime libraries. It is required by the Visual Studio Installer.
 - Download Visual Studio Coummunity Edition Installer from 
   > `https://aka.ms/vs/15/release/vs_community.exe`
-- Select `Desktop development with C++`, and select all optional features. Change install location to `C:\VS2017`.
+- Select `Desktop development with C++`, and select the features as shown. Change install location to `C:\VS2017`.
+  ![Visual Studio 2017](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/vs2017-install.png)
 - Selected components will be downloaded from Internet and then installation will kick off.
 - After the installation is done, edit the context file `%CONTEXT_FILE%` to change the system variable `s_MSDEVdir` value: 
   ```
