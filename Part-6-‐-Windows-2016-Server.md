@@ -1,5 +1,10 @@
-Part 6 - Windows 2016 Server
-- Upgrade Windows Serve 2012 server to Windows 2016 server is again very straight forward. Just mount the ISO 
+# Part 6 - Windows 2016 Server
+
+- Upgrade Windows Serve 2012 server to Windows 2016 server is again very straight forward. Just mount the ISO image and run the setup from Windows GUI.
+  - Select `Windows Server 2016 Standard (Desktop Experience)`
+  - Select `Keep personal files and apps`
+  ![server-2016-install-01](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-01.png)
+  ![server-2016-install-02](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-02.png)
 
 - Run ADAMIN -> relink all executables
 
