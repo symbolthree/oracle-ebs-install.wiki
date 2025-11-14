@@ -54,6 +54,10 @@
         adjava -ms128m -mx256m -Xrs -Dxdo.xliff.source=EBS -nojit oracle.apps.ad.jri.UnzipFile ^
         C:\oracle\R12\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html ^
         C:\oracle\R12\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html\ebsuix-install.zip
+
+        adjava -ms128m -mx256m -Xrs -Dxdo.xliff.source=EBS -nojit oracle.apps.ad.jri.UnzipFile ^
+        C:\oracle\TST\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html ^
+        C:\oracle\TST\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html\OracleFont.zip
         ```
       - Continue the patching process again by `adop phase=apply patches=37182900 apply_mode=downtime restart=yes`
 
