@@ -6,7 +6,7 @@
   ![server-2016-install-01](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-01.png)
   ![server-2016-install-02](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-02.png)
 
-- Run ADAMIN -> relink all executables
+- Run `ADAMIN` -> relink all executables
 
 - apply DB Patch `34185253` - Oracle JavaVM Component 12.1.0.2.220719 on Windows
   ```
@@ -34,18 +34,18 @@
   grant execute on DBMS_METADATA_UTIL to apps;
   alter package APPS.AD_ZD_ADOP compile body;
   ```
--  In patch 38073442, which contains 37927515, unzip the files `PG6B.jar` and `patch-catalog_28017.xml` to `%FMW_HOME%\utils\bsu\cache_dir`
+-  In patch `38073442`, which contains patch `37927515`, unzip the files `PG6B.jar` and `patch-catalog_28017.xml` to `%FMW_HOME%\utils\bsu\cache_dir`. Then rollback the previous patch and apply this one:
     ```
     cd %FMW_HOME%\utils\bsu
     bsu.cmd -remove -patchlist=E7HI -prod_dir=%FMW_HOME%\wlserver_10.3 -verbose    
     bsu.cmd -prod_dir=%FMW_HOME%\wlserver_10.3 -patchlist=PG6B -verbose -install
    ```  
-
 - copy `msvcr71.dll` to `C:\oracle\TST\fs1\EBSapps\10.1.2\BIN`   
 
-- Apply patch `31864846`: FNDMDGEN IS CRASHING WHILE GENERATING MESSAGE FILE IN WINDOWS 2016 `adop phase=apply patches=31864846 hotpatch=yes`
+- Apply patch `31864846` (FNDMDGEN IS CRASHING WHILE GENERATING MESSAGE FILE IN WINDOWS 2016) by 
+  >  `adop phase=apply patches=31864846 hotpatch=yes`
  
-- Apply Oracle E-Business Suite Release 12.2.15 Patch 37182900.
+- Now you can apply patch `37182900` (Oracle E-Business Suite Release 12.2.15):
     > `adop phase=apply patches=37182900 apply_mode=downtime`
     - If you get error about `adjava` 
       - Close the error dialog. The adop program will then exit. Close the command prompt.
@@ -55,7 +55,7 @@
         C:\oracle\R12\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html ^
         C:\oracle\R12\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html\ebsuix-install.zip
         ```
-      - Run patching process again by `adop phase=apply patches=37182900 apply_mode=downtime restart=yes`
-    
+      - Continue the patching process again by `adop phase=apply patches=37182900 apply_mode=downtime restart=yes`
 
-- When it's done, run `adop phase=cleanup`
+- After it's done, run `adop phase=cleanup`
+### 
