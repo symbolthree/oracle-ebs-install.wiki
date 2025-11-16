@@ -1,4 +1,3 @@
-# Part 1 - Phases and Preparation
 ## Phases
 
 You cannot create a R12.2.15 instance just by one installation. Oracle only provides the installation package for the initial R12.2.0 release. Then, it is progressively updated from the initial version to the most update-to-date version.  In each major release upgrade, the operation system is also updated to align with the Microsoft server release that time. The C++ compiler is also changed according to the OS requirement. 
