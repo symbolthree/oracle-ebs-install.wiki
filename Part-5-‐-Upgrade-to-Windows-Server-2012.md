@@ -1,4 +1,3 @@
-# Part 5 - Upgrade to Windows Server 2012
 ## Upgrade Windows
 - Windows server upgrade is a pretty straight forward and error-free process. Mount the `Windows Server 2012 Standard` ISO image and run the setup in Windows 2008 GUI. During installation, make sure:
   - Select `Windows Server 2012 R2 Standard (Serve with a GUI)`
