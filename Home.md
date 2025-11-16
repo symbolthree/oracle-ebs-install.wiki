@@ -9,7 +9,7 @@
 ## [Part 3. Apply Latest AD & TKX patch](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-3-%E2%80%90-Apply-Latest-AD-and-TXK-Patch)
 ## [Part 4. EBS 12.2.5, JWS and Jar Signing](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-4-%E2%80%90-EBS-12.2.5-Release-Update,-JWS-and-Jar-Signing)
 ## [Part 5. Windows Server 2012, EBS 12.2.10](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-5-%E2%80%90-Upgrade-to-Windows-Server-2012)
-## Part 6. Windows Server 2016, EBS 12.2.15
+## [Part 6. Windows Server 2016, EBS 12.2.15](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-6-%E2%80%90-Upgrade-to-Windows-2016-Server,-EBS-12.2.15)
 ## Part 7. Windows Server 2019, Database 19c
 ## Appendix
   ### [Files and Patches](https://github.com/symbolthree/oracle-ebs-install/wiki/Files-and-Patches)
