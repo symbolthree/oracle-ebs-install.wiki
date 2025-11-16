@@ -1,5 +1,3 @@
-# Part 4 - EBS 12.2.5 Release Update, JWS and Jar Signing
-
 ## EBS 12.2.5 Release Update
 - We wil apply serveral major release updates, and they will create thousand of entres in the `ad` tables. So we need to add data files to prepare for the massive data growth:
   ```
