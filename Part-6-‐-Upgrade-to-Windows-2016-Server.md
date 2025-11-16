@@ -1,8 +1,10 @@
 - Upgrade Windows Serve 2012 server to Windows 2016 server is again very straight forward. Just mount the ISO image and run the setup from Windows GUI.
   - Select `Windows Server 2016 Standard (Desktop Experience)`
   - Select `Keep personal files and apps`
-  ![server-2016-install-01](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-01.png)
-  ![server-2016-install-02](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-02.png)
+
+![server-2016-install-01](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-01.png)
+![server-2016-install-02](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/server-2016-install-02.png)
+
 - Afer the OS is successfully upgraded, relink all executables to ensure all binaries are linked properly in the new OS.
   Run `adadmin -> 2. Maintain Applications Files and Registry menu ->  1. Relink Applications programs`.  Then select `all` products for linking.
 
@@ -61,4 +63,8 @@
       - Continue the patching process again by `adop phase=apply patches=37182900 apply_mode=downtime restart=yes`
 
 - After it's done, run `adop phase=cleanup`
+- Startup all process, and now you can see the new `Redwood` Look and Feel:
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/redwood-02.png)
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/redwood-01.png)
+
 ### 
