@@ -1,5 +1,4 @@
-# Part 2 - Installation
-
+## Installation
 > [!NOTE]
 > - In this walkthrough, the VM hostname is `demo.symbolthree.com`, and instance name is `TST`.
 > - Default passwords are used:
