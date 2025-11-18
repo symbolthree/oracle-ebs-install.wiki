@@ -33,11 +33,13 @@
   - 29441529: CHANGES REQUIRED TO SUPPORT VS2017 ON WIN 2012 R2
   - **31122439: TEMPLATES TO SUPPORT VS2017 ON WIN 2012 R2*
   - 32062000: CHANGES REQUIRED TO SUPPORT VS2019 ON WIN 2012 R2
+  - 33087758: AUTOCONFIG/RAPID CLONE SUPPORT FOR WINDOWS SERVER 2019, 2016, 2012 R2 
   > *included in R12.TXK.C.DELTA.17, **included in R12.AD.C.DELTA.17
 
   - `adop phase=apply patches=32062000 hotpatch=yes`
   - `adop phase=apply patches=29441529 hotpatch=yes`
   - `adop phase=apply patches=27881214 hotpatch=yes`
+  - `adop phase=apply patches=33087758 hotpatch=yes`
 
 - Unzip patch `32991045` and run the `cleanup122.cmd` 
   ```
