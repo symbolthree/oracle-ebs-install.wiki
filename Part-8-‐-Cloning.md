@@ -1,0 +1,2 @@
+- Cloning is the standard process of duplicating the EBS instance and transfer it to another physical machine. This cloning process has been introduced since 11i, so it is a very mature process and the steps are refined and optimized.
+- You can change the hostname, IP, or database name of this EBS instance, then
