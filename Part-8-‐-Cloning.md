@@ -591,5 +591,4 @@ If your source instance is/was integrated with OAM then you should execute
   
 C:\oracle\R122\fs1\EBSapps\comn\clone\bin>
 ```
-
--
+- Use the new profile, run the %ADMIN_SCRIPTS_HOME%\adautcfg.cmd` to ensure all new configurations are set properly.
