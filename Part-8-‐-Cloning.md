@@ -27,7 +27,7 @@
   ```
 - When both preclone script on DB and APPS side have done, you can shutdown all services, and shutdown the system for cloning.
 
-### Clone VM and Cleanup
+## Clone VM and Cleanup
 - Make a copy of the VM.  Start it up, change the hostname and IP.
 - Cleanup files and registry
   ```
@@ -63,8 +63,26 @@
 - System variables: reset `PATH`, remove `PER5LIB`
 - Restart the system
 
-### Config Clone
+## Config Clone
 
 > [!NOTE]
 > The original hostname is `demo`, and changed to `gold`
 > The original database name is `TST`, and it will be changed to `R122`
+
+- Change folder name to the new name (which is the instance name) 
+ > MOVE C:\oracle\TST C:\oracle\R122
+
+### DB Side
+- Open a normal command prompt and run the `adcfgclone` script:
+
+  ```
+  set SID=R122 (new instance name) 
+  set PERL5LIB=C:\oracle\%SID%\12.1.0\perl\lib;C:\oracle\%SID%\12.1.0\perl\site\lib;C:\oracle\%SID%\12.1.0\appsutil\perl
+  set PERLBIN=C:\oracle\%SID%\12.1.0\perl\bin\
+  set Path=C:\oracle\%SID%\12.1.0\perl\bin;C:\oracle\%SID%\12.1.0\bin;C:\oracle\%SID%\12.1.0\appsutil\jre\bin;%PATH%
+
+  cd C:\oracle\%SID%\12.1.0\appsutil\clone\bin
+  C:\oracle\R122\12.1.0\appsutil\clone\bin>perl adcfgclone.pl dbTier
+  ```
+
+
