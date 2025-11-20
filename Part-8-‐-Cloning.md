@@ -11,7 +11,7 @@
   perl adpreclone -dbTier
   ```
 ### App Server Side
-- Backup and remove C:\oracle\TST\fs1\FMW_Home\patch33 folder
+- Backup then remove `C:\oracle\TST\fs1\FMW_Home\patch33` folder
 - Edit `C:\oracle\TST\fs1\FMW_Home\oracle_common\bin\copyConfig.cmd`. Find the line `:invokeCloningClient`, then change this line to use 64bit JRE instead:
   ```
   from 
@@ -68,8 +68,7 @@
 ## Config Clone
 
 > [!NOTE]
-> The original hostname is `demo`, and changed to `gold`
-> The original database name is `TST`, and it will be changed to `R122`
+> In this document, the original hostname is `demo`, and then changed to `gold`. The original database name is `TST`, and it will be changed to `R122`.
 
 - Change folder name to the new name (which is the instance name) 
   > MOVE C:\oracle\TST C:\oracle\R122
@@ -591,4 +590,5 @@ If your source instance is/was integrated with OAM then you should execute
   
 C:\oracle\R122\fs1\EBSapps\comn\clone\bin>
 ```
-- Use the new profile, run the %ADMIN_SCRIPTS_HOME%\adautcfg.cmd` to ensure all new configurations are set properly.
+
+- Open the new profile, then run `%ADMIN_SCRIPTS_HOME%\adautocfg.cmd` to ensure all new configurations are set properly.
