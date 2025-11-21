@@ -1,4 +1,4 @@
-# Table of Content
+# [Table of Content](https://github.com/symbolthree/oracle-ebs-install/wiki)
 ## [Preface](https://github.com/symbolthree/oracle-ebs-install/wiki/Preface)														
 ## [Part 1. Phases and Preparation](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-1-%E2%80%90-Phases-and-Preparation)
 ## [Part 2. EBS 12.2.0 Installation](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-2-%E2%80%90-EBS-12.2.0-Installation)
