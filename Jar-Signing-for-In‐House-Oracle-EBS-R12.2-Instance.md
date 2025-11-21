@@ -1,5 +1,3 @@
-# Jar Signing for In-House Oracle EBS R12.2 Instance
-   
 - You need a certificate to sign all the jar files used in Oracle Form (the jar-signing certificate, or `jar cert` for short in this document)
 - This jar cert is issued by a Certificate Authority (CA)
 - This CA must be trustworthy -- A well-known company, or it's your own company
