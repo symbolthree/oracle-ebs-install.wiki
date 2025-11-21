@@ -145,4 +145,5 @@ adjss -mode KEYSTORE ^
   - The default storepass is empty or `changeit`.  
 
 - When you launch the Form for the first time, you will see this security warning. Accept the risk and you will not see anymore warning in the next time.
+
 ![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-08.png)
