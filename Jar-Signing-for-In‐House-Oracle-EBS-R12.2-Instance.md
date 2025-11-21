@@ -15,7 +15,7 @@ So, let's start from the beginning.
 - The original jar cert `appltop.cer`, is generated during Oracle EBS 12.2.0 installation, It is added to the keystore file, using the entry name (`alias`) in `[INSTANCE]_[hostnmame]` format.
 - The default storepass is `puneet`, keypass is `myxuan`.
 - Use Key Explorer to open the `adkeystore.dat` file with this storepass. Then you can unlock the certificate with this keypass.
-![image](pic/adkeystore-01.png)
+![image](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-09.png)
 - For our case, the hostname is `demo` and the instance name is `TST`.
 - You can see that the Subject and Issuer are the same. It's because this certificate is self-signed, i.e. CA and certificate are the same.
 - For EBS, it always comes with another file called `adsign.txt`. This file tells the Jar signing program to use which entry in the keystore, since the keystore could contain multiple certificates (CA root cert and intermediate cert).  The format of this one-line file is:
@@ -79,6 +79,9 @@ adjss -mode KEYSTORE ^
    -  In Extension tab, make this CA valid for at least 10 years
    -  Click "OK" to create this Certifcate Authority certificate
 
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-02.png)
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-01.png)
+
 - In Certificate Signing Requests tab, click `New Request`
   - In Source tab, select `[default] TLS-client` Template and apply all
   - In Subject tab, fill in the internal name and Distinguished Name data
@@ -86,15 +89,23 @@ adjss -mode KEYSTORE ^
   - In the Key Usage tab, select `Digital Signature` and **`Code Signing`**
   - Click "OK" to create this CSR
 
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-03.png)
+
 - Return to Certificate Signing Requests tab
   - Select this CSR just created. Right click and select `sign`
   - Make sure you select the CA Certificat for signing
   - In Extension tab, make this cert valid for 5 years
   - Click "OK" to sign this CSR
 
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-04.png)
+
 - In Certificate tab, you will see the certificate chain that we just created
   - Select the new certificate, click `Export`, and save it as  `PKCS#12 chain (*pfx)` format
   - Select the CA certificate, click `Export`, and save it as `PEM (*crt)`  format
+
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-05.png)
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-06.png)
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-07.png)
 
 - Start Key Explorer.  Open the original ketystore file `%APPL_TOP_NE%\ad\admin\adkeystore.dat`. It should contain the self-signed certificate during installation.
   - Tools -> Import Key Pair. Select `PKCS#12`. Select the certificate chain file we just created. Provide the password to import this chain. Set the alias to a lowercase ASCII-only name. This is the `jar cert`.
@@ -103,14 +114,14 @@ adjss -mode KEYSTORE ^
 
 - Edit the file `%APPL_TOP_NE%\ad\admin\adsign.txt`.  Change the alias name to the one you used for the `jar cert`. 
 
-- Run adjss command to update the keypass and storepass stored in DB:
+- Run `adjss` command to update the keypass and storepass stored in DB:
   ```
   adjss -mode KEYSTORE ^
   -keystore %APPL_TOP_NE%\ad\admin\adkeystore.dat ^
   -alias [alias name] ^  <-- the alias as in adsign.txt
   -sigfile CUST
 
-- Add our CA certificate to the JRE. The JAR signing will fail because if we don't let the JRE to know that this cert if reliable. The keystore file are
+- Add our CA certificate to the JRE. The JAR signing will fail if we don't let the JRE to know that this cert is reliable. The keystore file are:
   ``` 
   %COMMON_TOP%\util\jdk64\jre\lib\security\cacerts
   %COMMON_TOP%\util\jdk32\jre\lib\security\cacerts
@@ -133,3 +144,5 @@ adjss -mode KEYSTORE ^
     ``` 
   - The default storepass is empty or `changeit`.  
 
+- When you launch the Form for the first time, you will see this security warning. Accept the risk and you will not see anymore warning in the next time.
+![alt](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/key-08.png)
