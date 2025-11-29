@@ -17,8 +17,9 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
   > https://www.oracle.com/ca-en/database/technologies/oracle19c-windows-downloads.html
 
 - Create a new folder `C:\oracle\[SID]\db19c\home` and unzip the file to there
-- Run `C:\oracle\[SID]\db19c\home\setup.exe`
-  - Sselect "Set Up Software only"
+
+- Run `C:\oracle\[SID]\db19c\home\setup.exe` to setup the Oracle home:
+  - Select "Set Up Software only"
   - Select "Single instance database installation"
   - Select "Enterprise Edition"
   - Select "Use Windows build-in account"
@@ -45,17 +46,14 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
     - Remove the double quotes in the value `"c:\oracle\r122\12.1.0\bin\ORACLE.EXE" R122` 
     - This change will fix the bug that DBUA cannot determine the 12.2 DB version
 
--  Start the Database Upgrade Assistant
-  - `cd c:\oracle\[SID\db19c\home\bin\dbua.bat -keepEvents`
-  ```  
+- Start the Database Upgrade Assistant `c:\oracle\[SID\db19c\home\bin\dbua.bat -keepEvents`
   - Select the original 12.1 database for upgrade
   - Enter SYSDBA username `SYS` and the password
   - Ignore warning and next
   - Select all upgrade options
-  - Selectg `I have my own backup and restore strategy`
+  - Select `I have my own backup and restore strategy`
   - do not create any Listener
   - Uncheck Enterprise Manager
-  ```
 
 - The whole process could take an hour; the most time-consuming step is the recompiling of invalid objects.
 
