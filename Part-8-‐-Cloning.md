@@ -68,7 +68,12 @@
 ## Config Clone
 
 > [!NOTE]
-> In this document, the original hostname is `demo`, and then changed to `gold`. The original database name is `TST`, and it will be changed to `R122`.
+> In this document, the hostname and datbase name are changed
+>
+>  | |from|to|
+>  |--|--|--|
+>  |hostname|demo|gold|
+>  |SID|TST|R122|
 
 - Change folder name to the new name (which is the instance name) 
   > MOVE C:\oracle\TST C:\oracle\R122
@@ -86,7 +91,7 @@
   C:\oracle\R122\12.1.0\appsutil\clone\bin>perl adcfgclone.pl dbTier
   ```
 - You will be asked to enter
-  - APPS password (use the same one as before. You can change all passwords after cloning is done) Oracle SID
+  - APPS password (use the same one as before. You can change all passwords after cloning is done)
   - New database SID, aka Instance name
   - Target System Base Directory.  It should be `C:\oracle\[new SID]`
   - utl_file_dir directory. Just use `c:\temp` for now
@@ -309,9 +314,11 @@ Log file for this session : C:\oracle\R122\12.1.0\appsutil\etcc\\log\checkDBpatc
 
 ### App Server Side
 - Rename the `FMW_Home` folder to `FMW_Home_OLD`, `inst` to `inst_OLD`
-   > `MOVE C:\oracle\R122\fs1\FMW_Home C:\oracle\R122\fs1\FMW_Home_OLD`
-   > `MOVE C:\oracle\R122\fs1\inst C:\oracle\R122\fs1\inst_OLD`
-  -  These 2 folders will be regenerated during cloning process
+  ```
+  MOVE C:\oracle\R122\fs1\FMW_Home C:\oracle\R122\fs1\FMW_Home_OLD
+  MOVE C:\oracle\R122\fs1\inst C:\oracle\R122\fs1\inst_OLD
+  ```
+    - These 2 folders will be regenerated during cloning process
 
 - Edit `refhost.xml` under these 2 folders to allow the installer can be executed under Windows 2019 Server:
   - C:\oracle\R122\fs1\EBSapps\comn\clone\prereq\webtier\Scripts\prereq\win64
