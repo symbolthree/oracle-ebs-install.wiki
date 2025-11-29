@@ -2,11 +2,11 @@
 >[!NOTE]
 Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **single-tenant**. Since this EBS instance is for development purpose, it's no need to make it to PDB; keep it as CDB is simple yet adaquate for our use.
 
-- Edit the init file of Oracle 12.1 database
-  - `C:\oracle\[SID]\12.1.0\database\init[SID].ora`
+- Edit the init file of Oracle 12.1 database `C:\oracle\[SID]\12.1.0\database\init[SID].ora`
   - Comment out parameter `OLAP_PAGE_POOL_SIZE`
     - `#olap_page_pool_size = 4194304`
-- Start the database and make sure this parameter value is zero.
+
+- Start the database and make sure this parameter value is zero. It is required for 19c upgrade to be successful.
     ```
     SQL> show parameter olap
     NAME                                 TYPE        VALUE
@@ -34,13 +34,13 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
     SET Path=%ORACLE_HOME%\bin;%ORACLE_HOME%\perl\bin;%PATH%
     SET PERL5LIB=%ORACLE_HOME%\lib\per\site\lib
         
-    cd %ORACLE_HOME%\appsutil
-    xcopy %ORACLE_HOME%\jdk\jre . /E /H /Y /I
+    xcopy %ORACLE_HOME%\jdk\jre %ORACLE_HOME%\appsutil\jre /E /H /Y /I
     copy %ORACLE_HOME%\jlib\orai18n.jar %ORACLE_HOME%\appsutil\jre\lib\ext
 
     cd %ORACLE_HOME%\nls\data\old
     perl cr9idata.pl
     ``` 
+
 - Change registry value of key `ImagePath` under
     > `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\OracleService`
     - Remove the double quotes in the value `"c:\oracle\r122\12.1.0\bin\ORACLE.EXE" R122` 
@@ -48,15 +48,16 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
 
 -  Start the Database Upgrade Assistant
   - `cd c:\oracle\[SID\db19c\home\bin\dbua.bat -keepEvents`
-```  
+  ```  
   - Select the original 12.1 database for upgrade
   - Enter SYSDBA username `SYS` and the password
   - Ignore warning and next
   - Select all upgrade options
-  - I have my own backup and restore strategy
+  - Selectg `I have my own backup and restore strategy`
   - do not create any Listener
   - Uncheck Enterprise Manager
-```
+  ```
+
 - The whole process could take an hour; the most time-consuming step is the recompiling of invalid objects.
 
 - Copy profile file from the 12.1 oracle home to 19c:
@@ -81,9 +82,9 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
     sec_case_sensitive_logon=FALSE
     event="10946 trace name context forever, level 8454144"
     ```  
-- Check system variables and remove any entries related to DB 12.1
+- Check Windows system variables and remove any entries related to DB 12.1
 
-- Using the new profile, log on to the database, 
+- Using the new profile file, log on to the database, and check the parameters we just set are effective:
     ```
     C:\>sqlplus
     SQL*Plus: Release 19.0.0.0.0 - Production on Fri Nov 28 16:57:38 2025
@@ -101,7 +102,6 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
     ------------------------------------ ----------- ------------------------------
     event                                string      10946 trace name context forev
                                                     er, level 8454144
-    SQL>
     ```
 
 - Run `adconfig` to re-generate all the configuration files
@@ -114,7 +114,7 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
   - `SQLNET.ALLOWED_LOGON_VERSION_SERVER=10`
 
 - Run `%ORACLE_HOME%\appsutil\scripts\[SID]_[host]\adautocfg.cmd` again. This time it should have all error fixed.
-- 
+ 
 - Create the CDB MGDSYS schema
   ```  
   cd %ORACLE_HOME%\rdbms\admin
@@ -135,3 +135,4 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
     grant select on dba_xml_schemas to apps;
     alter package APPS.AD_ZD_PREP compile; 
   ```
+- Start the apps services and now the EBS is running on 19c database now.
