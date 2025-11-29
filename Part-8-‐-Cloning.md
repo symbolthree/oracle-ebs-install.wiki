@@ -328,7 +328,7 @@ Log file for this session : C:\oracle\R122\12.1.0\appsutil\etcc\\log\checkDBpatc
       <VERSION VALUE="6.3"/>
     </OPERATING_SYSTEM>
     <OPERATING_SYSTEM>
-      <VERSION VALUE="10.0"/>  <=== Windows Server 2019  
+      <VERSION VALUE="10.0"/>  <=== Windows Server 2016/2019/2022
     </OPERATING_SYSTEM>
     ```
 - Open a normal command prompt to run the `adcfgclone` script:
