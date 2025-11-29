@@ -1,4 +1,3 @@
-# Upgrade Database 12.1 to 19c
 >[!NOTE]
 Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **single-tenant**. Since this EBS instance is for development purpose, it's no need to make it to PDB; keep it as CDB is simple yet adaquate for our use.
 
