@@ -42,9 +42,9 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
     ``` 
 
 - Change registry value of key `ImagePath` under
-    > `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\OracleService`
-    - Remove the double quotes in the value `"c:\oracle\r122\12.1.0\bin\ORACLE.EXE" R122` 
-    - This change will fix the bug that DBUA cannot determine the 12.2 DB version
+    > `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\OracleService[SID]`
+    - Remove the double quotes in the value `"c:\oracle\r122\12.1.0\bin\ORACLE.EXE" R122`. 
+This change will fix the bug that DBUA cannot determine the 12.2 DB version
 
 - Start the Database Upgrade Assistant `c:\oracle\[SID\db19c\home\bin\dbua.bat -keepEvents`
   - Select the original 12.1 database for upgrade
@@ -59,11 +59,11 @@ Unlike what's Oracle sugguest to do, the 19c database we're going to setup is **
 
 - Copy profile file from the 12.1 oracle home to 19c:
   - `copy C:\oracle\[SID]12.2\[SID]_[host].cmd c:\oracle\[SID\db19c\home\[SID]_[host].cmd`
-  - global replace the 12.1 Oracle home path with 19c home path
+  - Global replace the 12.1 Oracle home path `C:\oracle\[SID]\12.1.0` with 19c home path `C:\oracle\[SID]\db19c\home`
   - Comment out the variable `LOCAL`
 
 - Edit the context file in 19c `c:\oracle\[SID\db19c\home\appsutil\[SID]_[host].xml`
-  - global replace the 12.1 Oracle home path with 19c home path
+  - Global replace the 12.1 Oracle home path `C:\oracle\[SID]\12.1.0` with 19c home path `C:\oracle\[SID]\db19c\home`
   - Change the `s_database` value from `db121` to `db19` 
     - `<config_option type="database" oa_var="s_database">db19</config_option>`
   - Change the `s_db_homename` value to the Oracle home key for 19c:
