@@ -1,39 +1,38 @@
 ### About 
 - Oracle 12.2.0 was released in 2015. Now is 2026 and the EBS version is upgraded to 12.2.15. During this decade, the security standard is enhanced that the old unsecure encryption algorithms are not allowed to be used anymore. Major modern browsers are not working with old standards; Java runtime library stop supporting these weak encryption algorithms.
 
-- So, if you want to enable EBS to use https protocol (inbound and outbound), you must upgrade everything to be compatible with TLSv1.2 or higher standard. Certificates must be at least SHA256 (SHA-2). All lower encryption levels are obseleted now.
+- So, if you want to enable EBS to use https protocol (inbound and outbound), you must upgrade everything to be compatible with TLSv1.2 or higher standard. Certificates must be at least SHA256 (SHA-2). All lower encryption levels are obsoleted now.
 
-- In our previous series of walkthrough, we'd already upgraded the EBS system to 12.2.15 under Windows 2019 with Oracle 19c database. However, you probably find out that none of the SSL/TLS related patches are mentioned. It is because this group of patches has to be all applied at the same time, setting up new wallet files in different locations, and changing settings in various places. Missing a change or a mis-configuration of the wallet file could make the system not able to start up properly.
+- In our previous series of walkthrough, we'd already upgraded the EBS system to 12.2.15 under Windows 2019 with Oracle 19c database. However, you probably find out that none of the SSL/TLS related patches are mentioned. It is because this group of patches has to be all applied at the same time, setting up new wallet files in different locations, and changing settings in various places. Missing a change or a misconfiguration of the wallet file could make the system not able to start up properly.
 
 ### Patching
-- After running the ETCC on the app server side, it will show a list of patch. For `FMW - webtier 11.1.1.9.0 `, apply **ALL** these recommanded patches any time, but **DON'T** apply these two:
+- After running the ETCC on the app server side, it will show a list of missing patch. For the list of Oracle home `FMW - webtier 11.1.1.9.0 `, you can apply **ALL** these recommended patches at any time, but **DON'T** apply these two:
   
   - `32287205` (OSS BUNDLE PATCH 11.1.1.9.210420)
-  
   - `34067016` (POST MES4.5 UPG NZOS_HANDSHAKE DOES NOT SEND CERTIFICATE CA NAMES WHEN REQUESTING MUTUAL_AUTH)
-    - You can get these 2 patches (as well as other recommanded patches) from patch `33845432` (ETCC: REHOST 33800106 BSU.SH EHANCEMENT V.5)
+    - You can get these 2 patches (as well as other recommended patches) from patch `33845432` (ETCC: REHOST 33800106 BSU.SH EHANCEMENT V.5)
   
-- After all other patches are applied, you **MUST** make all the following changes first, and then you can finally apply these 2 particular patches. Fail to do so will make the web tier not able to start up!
+- You **MUST** make all the following changes first, and then you can finally apply these 2 particular patches. Failure to do so will make the web tier processes not able to start up!
 
 ### Upgrade JDK
-- You must update these 2 JRE to the latest version (build 1.7.0_351-b07).  
+- You must update these 2 JRE to the latest version (current version is build 1.7.0_351-b07).  
   - AF_JRE_TOP `C:\oracle\[SID]\fs1\EBSapps\comn\util\jdk64\jre`
   - OA_JRE_TOP `C:\oracle\[SID]\fs1\EBSapps\comn\util\jdk32\jre`
-    - You can get this JRE from `34170415` (Oracle SERVER JRE 7 Update 351)
+    - You can get this JRE from patch `34170415` (Oracle SERVER JRE 7 Update 351)
 
 ### Create new wallet file
 >[!WARNING]
-Do not use the Wallet Manager (the GUI application) to create wallet file. Wallet must be created and modified by command line `orapki`.
+Do not use the Wallet Manager (the GUI application) to create wallet file. Wallet must be created and modified by command `orapki`.
  
 - Create a temp folder e.g. `C:\oracle\cert`. You will create the wallet in this folder, then copy the wallet to different locations.
  
-- Start the app profile, and change to this folder, then set the proper `orapki` command in `%FMW_HOME%\oracle_common\bin`:
+- Start the app profile, and change to this folder, then set the proper `orapki` command located in `%FMW_HOME%\oracle_common\bin`:
   ```
   cd C:\oracle\cert
   SET PATH=%FMW_HOME%\oracle_common\bin;%PATH%
   ```
-- Create a new empty wallet file `ewallet.sso`
-  
+
+- Create a new empty wallet file `ewallet.sso`. Make this wallet be auto-login (no passphrase needed).
   ```
   orapki wallet create ^
   -nologo ^
@@ -41,7 +40,7 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   -auto_login_only
   ```
 
-- Decide the Distingish Name `DN` of the new certificate first. Use the FQDN for the `CN` value. Then add a new sha256 certificate, and self-signed this certifcate; all are stored in the wallet file. Make this wallet be auto-login (no passphase needed).
+- Decide the Distinguish Name `DN` of the new certificate first; use the FQDN as the `CN` value. Then add a new sha256 certificate, and self-signed this certificate; all are stored in this wallet file.
   ```
   SET DN="C=CA,ST=Ontario,L=Toronto,O=symbolthree.com,OU=Finance,CN=demo.symbolthree.com"
   
@@ -83,12 +82,11 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
 
 
 ### Add Java Parameter 
-- Need to add Java parameter `-DUseSunHttpHandler=true -Dhttps.protocols=TLSv1.2` to different places so that TLS1.2 is handled properly.
+- Need to add Java parameter `-DUseSunHttpHandler=true -Dhttps.protocols=TLSv1.2` to different places so that TLS1.2 is used for https connections.
 
-  - Open `%CONTEXT_FILE%`, append this Java parameter at the end for context variable `s_nm_jvm_startup_properties`
-  - Run `%ADMIN_SCRIPTS_HOME%\adautocfg.cmd` to populate this parameter in different script files.
+  - Open `%CONTEXT_FILE%`, append this Java parameter at the end for context variable `s_nm_jvm_startup_properties`.  Then run `%ADMIN_SCRIPTS_HOME%\adautocfg.cmd` to populate this parameter in different script files.
 
-  - Log on to the Weblogic Admin Console, click `Lock and Edit`. For the following servers, select `Configuration` -> `Server Start` For `Arguments`, append this Java parameter at the end.
+  - Log on to the Weblogic Admin Console, click `Lock and Edit`. For the following servers, select `Configuration` -> `Server Start`. In  `Arguments` value, append this Java parameter at the end.
     - forms-c4ws_server1
     - forms_server1
     - oacore_server1
