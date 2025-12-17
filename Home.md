@@ -1,4 +1,4 @@
-# Oracle E-Business Suite 12.2.15 Installation on Windows (<em>2025 Edition</em>)
+# Oracle E-Business Suite 12.2.15 Installation on Windows (<em>2026 Edition</em>)
 
 ##### By Christopher Ho (christopher.ho@symbolthree.com)
 
