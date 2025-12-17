@@ -1,9 +1,9 @@
 ### About 
-- Oracle 12.2.0 was released in 2015. Now is 2025 and the EBS version is upgraded to 12.2.15. During this decade, the security standard is enhanced that the old unsecure encryption algorithms are not allowed to use anymore. Major modern browsers are not working with old standards; Java runtime library stop supporting these encryption algorithms.
+- Oracle 12.2.0 was released in 2015. Now is 2026 and the EBS version is upgraded to 12.2.15. During this decade, the security standard is enhanced that the old unsecure encryption algorithms are not allowed to be used anymore. Major modern browsers are not working with old standards; Java runtime library stop supporting these weak encryption algorithms.
 
-- So, if you want to enable EBS to use https protocol, you must upgrade everything to compatible with TLSv1.2 or higher standard. Certificates must be at least SHA256 (SHA-2). 
+- So, if you want to enable EBS to use https protocol (inbound and outbound), you must upgrade everything to be compatible with TLSv1.2 or higher standard. Certificates must be at least SHA256 (SHA-2). All lower encryption levels are obseleted now.
 
-- In our previous series of walkthrough, we'd already upgraded the EBS system to 12.2.15 under Windows 2019 with Oracle 19c database.  However, you probably find out none of the SSL/TLS related patches are mentioned. It is because this group of patches has to be all applied at the same time, and setting up new wallet files in different locations, and changing settings in variess places. Missing a change or a mis-configuration of the wallet file could make the system not able to start up properly.
+- In our previous series of walkthrough, we'd already upgraded the EBS system to 12.2.15 under Windows 2019 with Oracle 19c database. However, you probably find out that none of the SSL/TLS related patches are mentioned. It is because this group of patches has to be all applied at the same time, setting up new wallet files in different locations, and changing settings in various places. Missing a change or a mis-configuration of the wallet file could make the system not able to start up properly.
 
 ### Patching
 - After running the ETCC on the app server side, it will show a list of patch. For `FMW - webtier 11.1.1.9.0 `, apply **ALL** these recommanded patches any time, but **DON'T** apply these two:
