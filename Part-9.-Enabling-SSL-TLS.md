@@ -26,7 +26,7 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
  
 - Create a temp folder e.g. `C:\oracle\cert`. You will create the wallet in this folder, then copy the wallet to different locations.
  
-- Start the app profile, and change to this folder, then set the proper `orapki` command located in `%FMW_HOME%\oracle_common\bin`:
+- Start the app profile, and change to this folder, then set the `orapki` command located in `%FMW_HOME%\oracle_common\bin` in system path:
   ```
   cd C:\oracle\cert
   SET PATH=%FMW_HOME%\oracle_common\bin;%PATH%
@@ -82,7 +82,7 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
 
 
 ### Add Java Parameter 
-- Need to add Java parameter `-DUseSunHttpHandler=true -Dhttps.protocols=TLSv1.2` to different places so that TLS1.2 is used for https connections.
+- Need to add Java parameter `-DUseSunHttpHandler=true -Dhttps.protocols=TLSv1.2` to different places so that TLS1.2 is used for https connection.
 
   - Open `%CONTEXT_FILE%`, append this Java parameter at the end for context variable `s_nm_jvm_startup_properties`.  Then run `%ADMIN_SCRIPTS_HOME%\adautocfg.cmd` to populate this parameter in different script files.
 
@@ -95,7 +95,7 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   - Click `Activate Change` to save the changes.
   
 ### Change OHS SSL Settings 
-- Need to add TLS1.2 and SHA256 algoritm to Oracle HTTP server config files:
+- Need to force to use TLS1.2 and SHA2 to Oracle HTTP server config files:
    
   - `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OHS\EBS_web_[SID]\ssl.conf `
   - `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OHS\EBS_web_[SID]\admin.conf`
@@ -106,7 +106,7 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   SSLProtocol TLSv1.2
   ```
 ### Change OPMN SSL Settings
-- Open file `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OPMN\opmn\opmn.xml`. Search for the `ssl` XML node, and change the attributes as below:
+- Open file `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OPMN\opmn\opmn.xml`. Search for the `ssl` node, and change the attributes as below:
   ```
   <ssl enabled="true" 
     wallet-file="<path to your wallet>" 
@@ -115,9 +115,9 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   ```
 
 ### Apply 32287205 and 34067016
-- Now you can apply thes 2 patches. Start up all web tier services and make sure everything is good. 
+- Now you can apply these 2 patches. Then start up all web tier services and make sure everything is good.
 
-- At this point the new `ewallet.sso` file are used internally and working fine. The outbound URL is still using non-http (`http://[app server]:8000`) because SSL is not turned on yet. 
+- At this point, the new `ewallet.sso` file are used internally and working fine. The outbound URL is still using non-http (`http://[app server]:8000`) because SSL is not turned on yet. 
 
 - The wallet file we just created uses self-signed certificate. Current modern browsers do not like self-signed certifcate, even this certificate is explicitly trusted. It still gives all kinds of complain to say this connection is not secure.  So you need to create a more proper certificate and walllet file.
 
