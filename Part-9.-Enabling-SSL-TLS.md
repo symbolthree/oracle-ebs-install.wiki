@@ -91,11 +91,13 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
     - forms_server1
     - oacore_server1
     - oafm_server1
-  
+
   - Click `Activate Change` to save the changes.
+
+  ![Arguments Value](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/tls-03.png)
   
 ### Change OHS SSL Settings 
-- Need to force to use TLS1.2 and SHA2 to Oracle HTTP server config files:
+- Need to force to use TLS1.2 and SHA2 in these Oracle HTTP server config files:
    
   - `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OHS\EBS_web_[SID]\ssl.conf `
   - `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OHS\EBS_web_[SID]\admin.conf`
@@ -105,6 +107,7 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   SSLCipherSuite HIGH:MEDIUM
   SSLProtocol TLSv1.2
   ```
+
 ### Change OPMN SSL Settings
 - Open file `%FMW_HOME%\webtier\instances\EBS_web_[SID]_OHS1\config\OPMN\opmn\opmn.xml`. Search for the `ssl` node, and change the attributes as below:
   ```
@@ -117,13 +120,14 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
 ### Apply 32287205 and 34067016
 - Now you can apply these 2 patches. Then start up all web tier services and make sure everything is good.
 
-- At this point, the new `ewallet.sso` file are used internally and working fine. The outbound URL is still using non-http (`http://[app server]:8000`) because SSL is not turned on yet. 
+- At this point, the new `ewallet.sso` files are used internally and working fine. The outbound URL is still non-http (`http://[app server]:8000`) because SSL connection is not turned on yet. 
 
-- The wallet file we just created uses self-signed certificate. Current modern browsers do not like self-signed certifcate, even this certificate is explicitly trusted. It still gives all kinds of complain to say this connection is not secure.  So you need to create a more proper certificate and walllet file.
+- The wallet file we just created uses self-signed certificate. Current modern browsers do not like self-signed certificate, even this certificate is explicitly trusted. It still gives all kinds of complain to say this connection is not secure. So we need to create a more proper certificates that is acceptable by various browsers. 
 
 ### Create new wallet for OHS
 
-> https://github.com/symbolthree/oracle-ebs-install/wiki/Jar-Signing-for-In%E2%80%90House-Oracle-EBS-R12.2-Instance
+> [!NOTE]
+Details about program *X - Certificate and Key management* (XCA) can by found in [Jar Signing for In-House Oracle EBS R12.2 Instance](https://github.com/symbolthree/oracle-ebs-install/wiki/Jar-Signing-for-In%E2%80%90House-Oracle-EBS-R12.2-Instance)
 
 - Make a copy of `cwallet.sso` we just created.  
 
@@ -139,14 +143,18 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   -dn %DN% ^
   -request request.pem
   ```
-
 - The signing request file `request.pem` is created. Get this request signed by your own CA.
 
-- Export the signed certificate to file `cert.pem` in PEM format.
+- Import this certificate request file in `XCA`:
+  ![certificate request](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/tls-04.png)
 
-- Export the CA certificate to file `CA.pem` in PEM format.
+- Sign this certificate with your own CA. Make sure you add `X509v3 Subject Alternative Name`, DNS value of the EBS full URL and domain name.
+  ![Sign certificate](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/tls-06.png)
+  ![Sign certificate](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/tls-05.png)
 
-- Remove the self-signed certificate in both user and trusted sections
+- In XCA, export the signed certificate to file `cert.pem` in PEM format. Also export the CA certificate to file `CA.pem` in PEM format. Transfer these 2 files to app server `C:\oracle\cert` folder where the file `ewallet.sso` resided.
+
+- Remove the self-signed certificate in both user and trusted sections in `ewallet.sso`:
 
   ```
   orapki wallet remove ^
@@ -184,10 +192,11 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
   -cert cert.pem
   ```
 
-- Show the content of the wallet to verify all certificates are in place
+- Show the content of the wallet to verify that all certificates are in place
 
   ```
   orapki wallet display -nologo -wallet .
+
   Requested Certificates:
   User Certificates:
   Subject: C=CA,ST=Ontario,L=Toronto,O=symbolthree.com,OU=Finance,CN=demo.symbolthree.com
@@ -216,3 +225,4 @@ Do not use the Wallet Manager (the GUI application) to create wallet file. Walle
 - Use `%ADMIN_SCRIPTS_HOME%\adstpall.cmd/adstrtal.cmd` scripts to stop and restart all services.   The web entry point now is `https://[app server host]:4443/OA_HTML/AppsLogin`.
 
 - If your CA certificate is not trusted by your browser, open the Internet Properties (`inetcpl.cpl`), then import the `CA.pem` file to the `Trusted Root Certificate Authority` section.
+  ![Sign certificate](https://github.com/symbolthree/oracle-ebs-install/blob/main/pic/tls-07.png)
