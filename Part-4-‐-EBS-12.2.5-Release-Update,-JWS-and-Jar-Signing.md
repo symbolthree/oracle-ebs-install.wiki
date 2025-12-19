@@ -98,7 +98,10 @@ You must upgrade the Weblogic server and IAS stack to work with the latest JWS a
   - Copy the font files `LBANWT*.ttf` in folder `jre\lib\fonts` from the old jdk to the new jdk.
   
 - Run `adadmin` to force regenerate all jar files and relink all binaries
-  >  1. Generate Applications Files menu => 4. Generate product JAR files => Do you wish to force regeneration of all jar files? [No] ? yes
+  ```
+  1. Generate Applications Files menu => 4. Generate product JAR files => Do you wish to force regeneration of all jar files? [No] ? yes
+  2. Maintain Applications Files and Registry menu =>  1. Relink Applications programs => (take default options)
+  ```
 - Shutdown all services. Enable all clock sync features to make new Profile Options to become effective.
 
 - **PHASE A** is completed. 
