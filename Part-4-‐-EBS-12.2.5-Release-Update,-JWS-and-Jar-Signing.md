@@ -1,9 +1,15 @@
 ## EBS 12.2.5 Release Update
 - We wil apply serveral major release updates, and they will create thousand of entres in the `ad` tables. So we need to add data files to prepare for the massive data growth:
   ```
+  (fresh install)
   ALTER TABLESPACE APPS_TS_TX_DATA ADD DATAFILE 'C:\ORACLE\TST\DATA\A_TXN_DATA05.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
   ALTER TABLESPACE APPS_TS_TX_DATA ADD DATAFILE 'C:\ORACLE\TST\DATA\A_TXN_DATA06.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
+  (Vision install)
+  ALTER TABLESPACE APPS_TS_TX_DATA ADD DATAFILE 'C:\ORACLE\VIS\DATA\A_TXN_DATA28.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
+  ALTER TABLESPACE APPS_TS_TX_DATA ADD DATAFILE 'C:\ORACLE\VIS\DATA\A_TXN_DATA29.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
+  ALTER TABLESPACE APPS_TS_TX_IDX ADD DATAFILE 'C:\ORACLE\VIS\DATA\TX_IDX22.DBF' SIZE 500M AUTOEXTEND ON NEXT 20M MAXSIZE 1G;
   ```
+
 - Unzip patch `19676458` (EBS 12.2.5 Release Update) to `%PATCH_TOP%`. Make sure you unzip ALL files for this patach.  Then apply it using downtime mode:
   - `adop phase=apply patches=19676458 apply_mode=downtime`
 - When it's done, do the cleanup   
