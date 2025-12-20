@@ -70,6 +70,14 @@
 - Unzip patch `30399999` (all files) and `33678475` to `%PATCH_TOP%`. Then apply both patches using merge and downtime mode:
   > `adop phase=apply apply_mode=downtime patches=30399999,33678475 merge=yes`
 
+  - If you encounter error about relinking `PONAO.dll`, we can edit the patch driver file `u30399999.drv`, and remove the line
+    > `link      pon      bin                       PONAO.dll`
+    - Reapply the patch by `adop phase=apply apply_mode=downtime patches=30399999,33678475 merge=yes abondon=yes`
+
+  - If you see error of Inventory Item Location flexfield compilation
+    - Start up the app server services, select this flexfield and compile it manually. Then stop all services.
+    - Restart the adop process by `adop phase=apply apply_mode=downtime patches=30399999,33678475 merge=yes restart=yes`
+
   - If you encounter this error:
   ```
   The following Oracle Forms objects did not generate successfully:
