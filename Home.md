@@ -10,7 +10,7 @@
 ## [Part 4. EBS 12.2.5, JWS and Jar Signing](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-4-%E2%80%90-EBS-12.2.5-Release-Update,-JWS-and-Jar-Signing)
 ## [Part 5. Windows Server 2012, EBS 12.2.10](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-5-%E2%80%90-Upgrade-to-Windows-Server-2012)
 ## [Part 6. Windows Server 2016, EBS 12.2.15](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-6-%E2%80%90-Upgrade-to-Windows-2016-Server,-EBS-12.2.15)
-## [Part 7. Upgrade Database 12.1 to 19c](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-7-%E2%80%90-Database-12.1-to-19c-Upgrade)
+## [Part 7. Windows Server 2016, Database 19c](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-7-%E2%80%90-Windows-2019-Server-and-Database-19c-Upgrade)
 ## [Part 8. Cloning](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-8-%E2%80%90-Cloning)
 ## [Part 9. Enabling SSL/TLS](https://github.com/symbolthree/oracle-ebs-install/wiki/Part-9.-Enabling-SSL-TLS)
 ## Appendix
