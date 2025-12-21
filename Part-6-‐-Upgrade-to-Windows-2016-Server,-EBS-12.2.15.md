@@ -22,6 +22,7 @@
   SQL> startup upgrade
   SQL> quit
   cd %ORACLE_HOME%\OPatch
+  SET ORACLE_SID=[SID]
   datapatch -verbose
   sqlplus /nolog
   SQL> Connect "/as sysdba"
@@ -53,8 +54,8 @@
       - Open a new session (with updated profile), and run these commands manually:
         ```
         adjava -ms128m -mx256m -Xrs -Dxdo.xliff.source=EBS -nojit oracle.apps.ad.jri.UnzipFile ^
-        C:\oracle\R12\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html ^
-        C:\oracle\R12\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html\ebsuix-install.zip
+        C:\oracle\TST\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html ^
+        C:\oracle\TST\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html\ebsuix-install.zip
 
         adjava -ms128m -mx256m -Xrs -Dxdo.xliff.source=EBS -nojit oracle.apps.ad.jri.UnzipFile ^
         C:\oracle\TST\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html ^
