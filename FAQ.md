@@ -8,13 +8,17 @@
  - Know how to do the registration / activation of Windows Server.
  - Microsoft Visual Studio 2008, 2016, and 2019. Community Edition is good enough.
  - GNU Cygwin 64bit. Use the older version, as specified in the steps. No need to use MKS Toolkit because the GNU stuff just works well.
- - An Oracle support account which can downlod patches.
+ - An Oracle support account which can download patches.
 
 *Do we need to run `adop=fs_clone` to copy the files to `fs2` folder?*
 - This configuration is intended for development / demo / quick testing. All files are executed in RUN file system `fs1`, and we don't care about downtime. So we don't need anything from `fs2`.  Similar to 12.1 or 11i, the single file system is good enough. It is reduced the overall file footprint that we can do a quicker backup/restore.
 
 *Do I need to apply all the patches as suggested by ETCC ?*
-- In this walkthrough, I only apply necessary patches to make the instance work well enough to do the development or other simple demo. So you could apply as many patch you like, but just make sure you have a backup plan in case the patch fails because patch can be appiled in hotpatch mode only.
+- In this walkthrough, I only apply necessary patches to make the instance work well enough to do the development or other simple demo. So you could apply as many patches you like, but just make sure you have a backup plan in case the patch fails because patch can be applied in hotpatch mode only.
+
+*Are these steps work for Vision Demo instance ?
+- Yes, these steps have been tested for Vision demo installation. The only difference is that in the RapidWiz, in the Database Node Configuration screen you select `Vision Demo` instead of `Fresh Database`.
+
 
 
 
