@@ -16,7 +16,7 @@
 *Do I need to apply all the patches as suggested by ETCC ?*
 - In this walkthrough, I only apply necessary patches to make the instance work well enough to do the development or other simple demo. So you could apply as many patches you like, but just make sure you have a backup plan in case the patch fails because patch can be applied in hotpatch mode only.
 
-*Are these steps work for Vision Demo instance ?
+*Are these steps work for Vision Demo instance ?*
 - Yes, these steps have been tested for Vision demo installation. The only difference is that in the RapidWiz, in the Database Node Configuration screen you select `Vision Demo` instead of `Fresh Database`.
 
 
