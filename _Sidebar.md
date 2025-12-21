@@ -12,3 +12,4 @@
 ## Appendix
   ### [Files and Patches](https://github.com/symbolthree/oracle-ebs-install/wiki/Files-and-Patches)
   ### [Jar Signing for In-House Oracle EBS R12.2 Instance](https://github.com/symbolthree/oracle-ebs-install/wiki/Jar-Signing-for-In%E2%80%90House-Oracle-EBS-R12.2-Instance)
+  ### [FAQ](https://github.com/symbolthree/oracle-ebs-install/wiki/FAQ)
