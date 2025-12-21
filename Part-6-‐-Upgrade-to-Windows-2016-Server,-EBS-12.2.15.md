@@ -62,6 +62,21 @@
         C:\oracle\TST\fs1\FMW_Home\Oracle_EBS-app1\applications\oacore\html\OracleFont.zip
         ```
       - Continue the patching process again by `adop phase=apply patches=37182900 apply_mode=downtime restart=yes`
+  
+  - If you encounter error of `adgrants.sql` complaining `Object grant is missing from APPS`
+    - Log on the DB as sysdba and run:
+    ```
+    grant ALL on PLSQL_PROFILER_DATA to APPS;
+    grant ALL on PLSQL_PROFILER_DATA to APPS;
+    grant ALL on PLSQL_PROFILER_RUNS to APPS;
+    grant ALL on PLSQL_PROFILER_RUNNUMBER to APPS;
+    grant ALL on PLSQL_PROFILER_UNITS to APPS;
+    grant ALL on DBA_DATAPUMP_JOBS to APPS;
+    grant ALL on DBA_DATAPUMP_SESSIONS to APPS;  
+    grant ALL on DBMS_DATAPUMP to APPS;  
+    grant ALL on DBMS_METADATA to APPS;  
+    ```
+    - On Apps session run `adcrtl` -> Show worker status (see which worker is failed) -> Tell worker to restart a failed job (enter that worker #)
 
 - After it's done, run `adop phase=cleanup`
 - Startup all process, and now you can see the new `Redwood` Look and Feel:
